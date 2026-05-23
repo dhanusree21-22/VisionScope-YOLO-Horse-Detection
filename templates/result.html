@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>YOLO Detection</title>
+</head>
+
+<body>
+
+    <h1>YOLO Detection Result</h1>
+
+    <img src="{{ url_for('static', filename='outputs/' + image_name) }}" width="700">
+
+    <h2>Detected Objects:</h2>
+
+    <ul>
+        {% for obj in detected_objects %}
+            <li>{{ obj }}</li>
+        {% endfor %}
+    </ul>
+
+    {% if horse_detected %}
+        <h1 style="color:green;">Horse Detected ✅</h1>
+    {% else %}
+        <h1 style="color:red;">Horse Not Detected ❌</h1>
+    {% endif %}
+
+    <br>
+
+    <a href="/">Upload Another Image</a>
+
+</body>
+</html>
